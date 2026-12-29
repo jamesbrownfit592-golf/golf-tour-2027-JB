@@ -5,403 +5,552 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The 2027 Golf Tour</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{
-  --green:#123d2c;--deep:#09291e;--pink:#d987a5;
-  --cream:#f7f3e9;--gold:#c5a45b;--ink:#1c2b24;
-  --muted:#758178;--white:#fffefa;--line:#e5e1d6;
+:root {
+  --green:#103b29;
+  --dark:#08271b;
+  --gold:#d7b45d;
+  --pink:#dc7899;
+  --cream:#f7f4e9;
+  --white:#fffefa;
+  --muted:#718176;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
-header{background:linear-gradient(120deg,#09291e,#174c36);color:white;padding:28px 5vw 22px;border-bottom:4px solid var(--gold)}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e6c7d2;font-weight:700}
-h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,52px);margin:8px 0 3px;font-weight:600}
-.subtitle{color:#d7e1d9;font-size:13px;letter-spacing:1px}
-.header-right{display:flex;align-items:center;gap:10px}
-.goldline{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin-top:22px}
-nav{display:flex;gap:6px;flex-wrap:wrap;padding:14px 5vw;background:#fffefa;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-nav button{border:0;background:transparent;padding:10px 13px;border-radius:5px;color:#536158;font-weight:700;font-size:12px;cursor:pointer}
-nav button.active,nav button:hover{background:var(--green);color:white}
-main{max-width:1200px;margin:30px auto;padding:0 22px 70px}
-h2{font-family:'Playfair Display',serif;color:var(--green);font-size:30px;margin:0 0 8px}
-h3{font-family:'Playfair Display',serif;color:var(--green);margin:0 0 12px}
-.intro{color:var(--muted);margin:0 0 22px;font-size:14px}
-.hero{background:linear-gradient(120deg,rgba(7,37,26,.94),rgba(21,75,51,.88)),url('https://images.unsplash.com/photo- golf-course?auto=format&fit=crop&w=1600&q=80');background-color:var(--green);border-radius:12px;color:white;padding:34px;margin-bottom:22px;position:relative;overflow:hidden}
-.hero:after{content:'✿';position:absolute;right:35px;top:0;font-size:130px;color:#d987a5;opacity:.18}
-.hero h2{color:white;font-size:36px}
-.hero p{color:#e0e9e2;max-width:620px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
-.card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:20px;box-shadow:0 3px 12px #173b2810}
-.stat{font-family:'Playfair Display',serif;font-size:34px;color:var(--green);margin:7px 0}
-.small{font-size:12px;color:var(--muted)}
-.section{margin-top:26px}
-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:8px;overflow:hidden}
-th{background:var(--green);color:white;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:1px;padding:13px}
-td{padding:13px;border-bottom:1px solid var(--line);font-size:13px}
+body{margin:0;background:var(--cream);color:#24372b;font-family:Arial,sans-serif}
+button{cursor:pointer;font:inherit}
+header{
+  background:linear-gradient(100deg,#08271b,#174b32);
+  color:white;padding:25px 5%;
+  border-bottom:3px solid var(--gold);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap
+}
+.brand{font-family:Georgia,serif;font-size:clamp(23px,4vw,39px);letter-spacing:2px;color:#f1d48b}
+.tagline{font-size:11px;letter-spacing:4px;color:#e5c779;margin-top:7px}
+.auth{font-size:13px;color:#eee}
+.auth button{margin-left:8px}
+nav{
+  display:flex;gap:4px;overflow-x:auto;
+  background:var(--green);padding:10px 3%;
+  position:sticky;top:0;z-index:10;
+  border-bottom:2px solid var(--gold)
+}
+nav button{
+  flex:0 0 auto;border:0;background:transparent;
+  color:white;padding:13px 16px;border-radius:5px;
+  font-weight:bold;font-size:13px
+}
+nav button.active,nav button:hover{background:var(--gold);color:var(--dark)}
+main{max-width:1250px;margin:30px auto;padding:0 20px;min-height:65vh}
+.hero{
+  min-height:390px;border-radius:12px;overflow:hidden;
+  display:flex;align-items:center;padding:45px;
+  background:linear-gradient(90deg,rgba(5,31,20,.9),rgba(5,31,20,.25)),
+  url("https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=1800&q=85") center 55%/cover;
+  color:white
+}
+.hero-content{max-width:650px}
+.eyebrow{color:#f0ce78;letter-spacing:4px;font-size:12px;font-weight:bold}
+.hero h1{font:italic 54px Georgia,serif;margin:15px 0}
+.hero p{font:italic 19px Georgia,serif;line-height:1.6}
+.hero button{margin-top:15px}
+h1,h2,h3{font-family:Georgia,serif}
+h1{color:var(--green);font-size:35px}
+h2{color:var(--green)}
+h3{color:var(--green)}
+p{line-height:1.6}
+.gold-line{width:65px;height:3px;background:var(--gold);margin:12px 0 20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.stat{
+  background:var(--white);border:1px solid #e6dfca;
+  border-top:4px solid var(--gold);padding:22px;
+  border-radius:8px;text-align:center
+}
+.stat strong{display:block;font: bold 32px Georgia,serif;color:var(--green)}
+.stat span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{
+  background:var(--white);border:1px solid #e6dfca;
+  border-radius:10px;padding:23px;
+  box-shadow:0 4px 15px #173a250d;margin:15px 0
+}
+.photo-card{padding:0;overflow:hidden}
+.photo-card img{width:100%;height:190px;object-fit:cover;display:block}
+.photo-card .inner{padding:20px}
+.player-photo{height:155px;width:100%;object-fit:cover;border-radius:7px}
+.major-card{border-top:5px solid var(--pink)}
+.major-label{
+  display:inline-block;background:#f7e4eb;color:#984866;
+  border-radius:20px;padding:6px 11px;font-size:11px;font-weight:bold
+}
+.regular-label{
+  display:inline-block;background:#e5eee5;color:var(--green);
+  border-radius:20px;padding:6px 11px;font-size:11px;font-weight:bold
+}
+button.primary{
+  background:var(--green);color:white;border:0;
+  border-radius:5px;padding:12px 18px;font-weight:bold
+}
+button.primary:hover{background:#205b3d}
+button.gold{
+  background:var(--gold);color:var(--dark);border:0;
+  border-radius:5px;padding:13px 20px;font-weight:bold
+}
+button.secondary{
+  background:#e9eee8;color:var(--green);border:0;
+  border-radius:5px;padding:10px 15px
+}
+.muted{color:var(--muted)}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{text-align:left;padding:13px;border-bottom:1px solid #e8e9df}
+th{background:#eaf0e9;color:var(--green);font-size:12px}
 tr:last-child td{border-bottom:0}
-button,.btn{font-family:inherit}
-.primary{background:var(--green);color:white;border:0;border-radius:6px;padding:11px 16px;font-weight:700;cursor:pointer}
-.primary:hover{background:#205b40}
-.secondary{background:white;color:var(--green);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-weight:700;cursor:pointer}
-.danger{background:#9c3e4d;color:white;border:0;border-radius:6px;padding:8px 12px;cursor:pointer}
-input,select,textarea{width:100%;padding:11px;border:1px solid #d9d9cf;border-radius:6px;background:white;font:inherit;color:var(--ink)}
-label{display:block;font-size:12px;font-weight:700;color:#536158;margin:12px 0 6px}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.holes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.hole label{text-align:center}
-.hole input{text-align:center;padding:9px}
-.notice{background:#f2e9d9;border-left:4px solid var(--gold);padding:13px 15px;border-radius:5px;font-size:13px;line-height:1.6;margin:14px 0}
-.pink{color:var(--pink)}
-.pill{display:inline-block;background:#f4e5eb;color:#88445f;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700}
-.hidden{display:none!important}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.empty{padding:30px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:8px}
-footer{text-align:center;padding:24px;color:#8a958d;font-size:11px;letter-spacing:1px}
-@media(max-width:750px){.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.holes{grid-template-columns:repeat(3,minmax(0,1fr))}nav{position:static}nav button{padding:9px 10px}.hero{padding:25px}.hero h2{font-size:29px}}
+.major-row{background:#fff8fa}
+.segment-heading{
+  background:var(--green);color:white;padding:16px 20px;
+  border-radius:7px;margin-top:25px
+}
+.segment-heading h2{color:#f2d58c;margin:0;font-size:22px}
+.notice{
+  background:#f6eee0;border-left:4px solid var(--gold);
+  padding:15px;border-radius:5px;line-height:1.6
+}
+.pink-notice{background:#faedf1;border-left:4px solid var(--pink)}
+.section-intro{max-width:750px;color:var(--muted);line-height:1.7}
+.gallery{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:12px;margin:20px 0
+}
+.gallery img{width:100%;height:180px;object-fit:cover;border-radius:8px}
+.gallery img:first-child{height:100%;min-height:180px}
+footer{
+  background:var(--dark);color:#e4d092;text-align:center;
+  padding:30px;margin-top:50px;border-top:3px solid var(--gold);
+  letter-spacing:3px;font-family:Georgia,serif
+}
+.empty{padding:25px;background:#f0f2eb;border-radius:7px;color:var(--muted)}
+@media(max-width:750px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid,.grid.three{grid-template-columns:1fr}
+  .hero{padding:28px;min-height:350px}
+  .hero h1{font-size:39px}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery img:first-child{grid-column:span 2;height:190px}
+  header{align-items:flex-start}
+}
 </style>
 </head>
+
 <body>
 <header>
- <div class="topline">
   <div>
-   <div class="eyebrow">Four Players · One Championship</div>
-   <h1>The 2027 Golf Tour</h1>
-   <div class="subtitle">A SEASON OF FRIENDLY COMPETITION</div>
+    <div class="brand">THE 2027 GOLF TOUR</div>
+    <div class="tagline">FOUR PLAYERS · ONE TOUR · ONE CHAMPION</div>
   </div>
-  <div class="header-right">
-   <span id="authStatus" class="small" style="color:#e0e9e2">Public Tour</span>
-   <button class="secondary" id="loginButton" onclick="login()">Admin Login</button>
-   <button class="secondary hidden" id="logoutButton" onclick="logout()">Sign Out</button>
-  </div>
- </div>
- <div class="goldline"></div>
+  <div class="auth" id="authStatus">Public Tour</div>
 </header>
 
-<nav id="nav">
- <button class="active" data-page="home">Home</button>
- <button data-page="leaderboard">Leaderboard</button>
- <button data-page="schedule">Schedule</button>
- <button data-page="score">Score Entry</button>
- <button data-page="manage">Manage Scores</button>
- <button data-page="history">Past Results</button>
- <button data-page="stats">Player Stats</button>
-</nav>
+<nav id="navigation"></nav>
+<main id="app"></main>
 
-<main>
-<section id="home" class="page">
- <div class="hero">
-  <div class="eyebrow">Welcome to the tour</div>
-  <h2>Four golfers. One season.<br><span class="pink">One champion.</span></h2>
-  <p>Twenty outings. Four Major championships. Randomized team competitions, individual battles, and a season-long race for the title. Every round counts.</p>
-  <button class="primary" onclick="showPage('leaderboard')">View the leaderboard</button>
- </div>
- <div class="grid">
-  <div class="card"><div class="small">PLAYERS</div><div class="stat" id="playerCount">4</div><div class="small">Jamie · Tommy · Josh · Cameron</div></div>
-  <div class="card"><div class="small">SEASON TARGET</div><div class="stat">20</div><div class="small">Outings across four segments</div></div>
-  <div class="card"><div class="small">MAJOR CHAMPIONSHIPS</div><div class="stat">4</div><div class="small">Double points on the biggest days</div></div>
- </div>
- <div class="card section">
-  <h3>The season format</h3>
-  Each five-outing segment features three team competitions, one individual competition, and one Major. The first four formats are randomized, with the Major closing each segment.
- </div>
- <div class="card section">
-  <h3>Tour points</h3>
-  <div class="formgrid">
-   <div><b>Regular individual finish</b><p class="small">1st: 10 · 2nd: 7 · 3rd: 5 · 4th: 3</p></div>
-   <div><b>Team competitions</b><p class="small">Winning team: 10 each · Losing team: 7 each</p></div>
-   <div><b>Major finish</b><p class="small">1st: 20 · 2nd: 14 · 3rd: 10 · 4th: 6</p></div>
-   <div><b>Achievement bonuses</b><p class="small">Birdie: 1 · Eagle: 3 · Hole-in-one: 10 (doubled in Majors)</p></div>
-  </div>
-  <div class="notice">Segment Champion earns 15 bonus points. Major Champion earns an additional 10 points.</div>
- </div>
-</section>
-
-<section id="leaderboard" class="page hidden">
- <h2>Season Leaderboard</h2><p class="intro">The race for the 2027 Golf Tour championship.</p>
- <div id="leaderboardTable"></div>
-</section>
-
-<section id="schedule" class="page hidden">
- <div class="row"><div><h2>Tour Schedule</h2><p class="intro">Twenty outings across four five-outing segments.</p></div><button class="primary admin-only hidden" onclick="newOuting()">+ Add Outing</button></div>
- <div id="scheduleContent"></div>
-</section>
-
-<section id="score" class="page hidden">
- <h2>Score Entry</h2><p class="intro">Enter a player's gross, hole-by-hole scorecard.</p>
- <div id="scoreAccess" class="notice">Score entry is available to the tour administrator after signing in.</div>
- <div id="scoreForm" class="card hidden">
-  <div class="formgrid">
-   <div><label>Outing</label><select id="scoreOuting"></select></div>
-   <div><label>Player</label><select id="scorePlayer"></select></div>
-  </div>
-  <label>Hole-by-hole gross scores</label>
-  <div id="holeInputs" class="holes"></div>
-  <label>Notes (optional)</label><textarea id="scoreNotes" rows="2" placeholder="Round notes..."></textarea>
-  <div class="row" style="margin-top:16px"><span class="small">Scores are saved to the shared tour database.</span><button class="primary" onclick="saveScorecard()">Save Scorecard</button></div>
- </div>
-</section>
-
-<section id="manage" class="page hidden">
- <h2>Manage Scores</h2><p class="intro">Add, review, edit, and delete submitted scorecards.</p>
- <div id="manageAccess" class="notice">Administrator sign-in is required to manage scorecards.</div>
- <div id="manageContent" class="hidden"></div>
-</section>
-
-<section id="history" class="page hidden">
- <h2>Past Results</h2><p class="intro">Completed rounds and scorecards from the tour.</p>
- <div id="historyContent"></div>
-</section>
-
-<section id="stats" class="page hidden">
- <h2>Player Stats</h2><p class="intro">Gross scoring and achievement totals across the season.</p>
- <div id="statsContent"></div>
-</section>
-</main>
 <footer>THE 2027 GOLF TOUR · EST. 2027</footer>
 
 <script>
+/* SUPABASE CONNECTION */
 const SUPABASE_URL = "https://yeaxbbifxqyczmpxvkmy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_RYH2IiDXNwYWaue32eAsRw_g1q5l2Fq";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: {
-    autoRefreshToken: true,
-    persistSession: true,
-    detectSessionInUrl: true,
-    flowType: "pkce"
-  }
-});
 
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY,
+  {
+    auth:{
+      autoRefreshToken:true,
+      persistSession:true,
+      detectSessionInUrl:true,
+      flowType:"pkce"
+    }
+  }
+);
+
+/* TOUR INFORMATION */
+const players = ["Jamie","Tony","Josh","Cameron"];
+
+const outings = [
+"Opening Best Ball",
+"Stableford Shootout",
+"Combined Score Challenge",
+"Skins Sunday",
+"The Masters",
+"Four-Ball Match Play",
+"Stroke Play Classic",
+"Team Stableford",
+"Team Skins",
+"U.S. Open",
+"Best Ball Championship",
+"Quota Challenge",
+"Aggregate Attack",
+"Individual Skins",
+"The Open Championship",
+"Four-Ball Match Play II",
+"Net vs. Par",
+"Best Ball + Skins",
+"Combined Stableford",
+"PGA Championship"
+];
+
+const majors = [5,10,15,20];
+
+const images = {
+ course:"https://images.unsplash.com/photo-1535131749006-b7f58c99034b?auto=format&fit=crop&w=1000&q=85",
+ green:"https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1000&q=85",
+ golf:"https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa?auto=format&fit=crop&w=1000&q=85",
+ flag:"https://images.unsplash.com/photo-1592919505780-303950717480?auto=format&fit=crop&w=1000&q=85",
+ flowers:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85"
+};
+
+const tabs = [
+["home","Tour Home"],
+["schedule","Schedule"],
+["leaderboard","Leaderboard"],
+["tournaments","Tournament Center"],
+["scores","Score Entry"],
+["history","Past Scorecards"],
+["players","Players"]
+];
+
+let activeTab = "home";
 let currentUser = null;
 let isAdmin = false;
-let players = [];
-let formats = [];
-let outings = [];
-let scorecards = [];
-let holes = [];
 
-const $ = id => document.getElementById(id);
-const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+function el(id){return document.getElementById(id);}
 
-function showPage(page){
- document.querySelectorAll(".page").forEach(el=>el.classList.add("hidden"));
- document.querySelectorAll("nav button").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
- $(page).classList.remove("hidden");
- if(page==="leaderboard") renderLeaderboard();
- if(page==="schedule") renderSchedule();
- if(page==="manage") renderManage();
- if(page==="history") renderHistory();
- if(page==="stats") renderStats();
+/* NAVIGATION */
+function renderNavigation(){
+  el("navigation").innerHTML = tabs.map(([id,label]) =>
+    `<button data-tab="${id}" class="${activeTab===id?"active":""}">${label}</button>`
+  ).join("");
+
+  el("navigation").querySelectorAll("[data-tab]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      activeTab=button.dataset.tab;
+      renderNavigation();
+      renderPage();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
 }
-document.querySelectorAll("nav button").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
+
+/* AUTHENTICATION */
+function renderAuth(){
+  const status=el("authStatus");
+
+  if(currentUser && isAdmin){
+    status.innerHTML='Administrator Access <button class="secondary" id="logout">Sign Out</button>';
+    el("logout").onclick=logout;
+  }else if(currentUser){
+    status.textContent="Signed in · Public Viewer";
+  }else{
+    status.innerHTML='Public Tour · <button class="secondary" id="login">Admin Login</button>';
+    el("login").onclick=login;
+  }
+}
+
+async function applySession(session){
+  currentUser=session?.user || null;
+  isAdmin=false;
+
+  if(currentUser){
+    try{
+      const {data,error}=await db
+        .from("tour_admins")
+        .select("user_id")
+        .eq("user_id",currentUser.id)
+        .maybeSingle();
+
+      isAdmin=!!data && !error;
+      if(error) console.error("Admin check:",error.message);
+    }catch(error){
+      console.error("Admin check failed:",error);
+    }
+  }
+
+  renderAuth();
+  renderPage();
+}
+
+async function refreshAuth(){
+  const {data,error}=await db.auth.getSession();
+  if(error){
+    console.error("Session check:",error.message);
+    return;
+  }
+  await applySession(data.session);
+}
 
 async function login(){
-  const email = prompt("Enter your administrator email address:");
-  if (!email) return;
+  const email=prompt("Enter your administrator email address:");
+  if(!email)return;
 
-  const { error } = await db.auth.signInWithOtp({
-    email: email.trim(),
-    options: {
-      emailRedirectTo: "https://jamesbrownfit592-golf.github.io/golf-tour-2027-JB/"
+  const {error}=await db.auth.signInWithOtp({
+    email:email.trim(),
+    options:{
+      emailRedirectTo:"https://jamesbrownfit592-golf.github.io/golf-tour-2027-JB/"
     }
   });
 
-  if (error) {
-    alert(error.message);
-  } else {
-    alert("Magic link sent! Check your email.");
+  if(error)alert(error.message);
+  else alert("Sign-in link sent. Check your email.");
+}
+
+async function logout(){
+  const {error}=await db.auth.signOut();
+  if(error)alert(error.message);
+  await refreshAuth();
+}
+
+/* PAGE CONTENT */
+function homePage(){
+  return `
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">THE 2027 SEASON</div>
+      <h1>Welcome to the<br>2027 Golf Tour</h1>
+      <p>Twenty outings. Four Majors. Four competitors.<br>
+      One season-long battle for the championship.</p>
+      <button class="gold" onclick="goTo('schedule')">EXPLORE THE SCHEDULE →</button>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><strong>4</strong><span>TOUR PLAYERS</span></div>
+    <div class="stat"><strong>20</strong><span>OUTINGS</span></div>
+    <div class="stat"><strong>4</strong><span>MAJORS</span></div>
+    <div class="stat"><strong>4</strong><span>SEGMENTS</span></div>
+  </div>
+
+  <div class="grid">
+    <section class="card photo-card">
+      <img src="${images.course}" alt="Beautiful golf course">
+      <div class="inner">
+        <h2>The Competition</h2>
+        <div class="gold-line"></div>
+        <p>Every outing counts. Compete individually and in randomized
+        team events. Earn points throughout the season.
+        Major championships carry double points.</p>
+        <button class="primary" onclick="goTo('tournaments')">Explore Tournaments</button>
+      </div>
+    </section>
+
+    <section class="card photo-card">
+      <img src="${images.green}" alt="Golf course fairway">
+      <div class="inner">
+        <h2>Meet the Players</h2>
+        <div class="gold-line"></div>
+        <p>Four competitors. One championship.
+        Every player has a shot at the title.</p>
+        <p><strong>Jamie · Tony · Josh · Cameron</strong></p>
+        <button class="primary" onclick="goTo('players')">View Players</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card major-card">
+    <div class="grid">
+      <div>
+        <span class="major-label">THE FEATURED MAJOR</span>
+        <h2>The Masters</h2>
+        <p>Tradition, prestige, and the pursuit of a Major championship.
+        The first of four season-defining events.</p>
+        <button class="primary" onclick="goTo('schedule')">View Major Schedule</button>
+      </div>
+      <img src="${images.flowers}" alt="Pink azalea flowers"
+        style="width:100%;height:200px;object-fit:cover;border-radius:8px">
+    </div>
+  </section>
+
+  <div class="gallery">
+    <img src="${images.course}" alt="Golf course">
+    <img src="${images.flag}" alt="Golf flag">
+    <img src="${images.green}" alt="Fairway">
+  </div>`;
+}
+
+function schedulePage(){
+  let html=`
+    <h1>2027 Tour Schedule</h1>
+    <p class="section-intro">Twenty outings. Four five-event segments.
+    Every fifth outing is a Major Championship and carries double points.
+    Event dates can be added as the season develops.</p>`;
+
+  for(let segment=0;segment<4;segment++){
+    html+=`
+      <div class="segment-heading"><h2>SEGMENT ${segment+1}</h2></div>
+      <section class="card">
+      <table>
+      <thead><tr><th>OUTING</th><th>TOURNAMENT</th><th>CLASSIFICATION</th></tr></thead>
+      <tbody>`;
+
+    for(let i=segment*5;i<segment*5+5;i++){
+      const major=majors.includes(i+1);
+      html+=`
+        <tr class="${major?'major-row':''}">
+          <td>${String(i+1).padStart(2,"0")}</td>
+          <td><strong>${outings[i]}</strong></td>
+          <td>${major
+            ?'<span class="major-label">MAJOR · DOUBLE POINTS</span>'
+            :'<span class="regular-label">REGULAR EVENT</span>'}</td>
+        </tr>`;
+    }
+    html+=`</tbody></table></section>`;
   }
+  return html;
 }
- const email=prompt("Enter your administrator email address:");
- if(!email) return;
- const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});
- if(error) alert(error.message);
- else alert("Magic link sent! Check your email and click the sign-in link.");
-}
-async function logout(){await db.auth.signOut();}
 
-async function refreshAuth(){
-  const { data, error } = await db.auth.getSession();
+function leaderboardPage(){
+  return `
+  <h1>Tour Leaderboard</h1>
+  <p class="section-intro">The season-long race for the 2027 championship.</p>
+  <section class="card">
+    <h2>Season Standings</h2>
+    <div class="notice">The live points leaderboard will populate when
+    score entry and scoring calculations are connected.</div>
+    <table style="margin-top:18px">
+      <thead><tr><th>POSITION</th><th>PLAYER</th><th>POINTS</th></tr></thead>
+      <tbody>${players.map(p=>`
+        <tr><td>—</td><td><strong>${p}</strong></td><td>—</td></tr>
+      `).join("")}</tbody>
+    </table>
+  </section>
+  <div class="grid">
+    <div class="card"><h2>Points Breakdown</h2>
+      <p>Regular finish: 10 / 7 / 5 / 3</p>
+      <p>Major finish: 20 / 14 / 10 / 6</p>
+      <p>Birdie: 1 point · Eagle: 3 points</p>
+      <p>Hole-in-one: 10 points</p>
+    </div>
+    <div class="card"><h2>Season Honors</h2>
+      <p>Segment Champion: +15 points</p>
+      <p>Major Champion: +10 bonus points</p>
+      <p class="muted">Major birdie, eagle, and hole-in-one bonuses are doubled.</p>
+    </div>
+  </div>`;
+}
 
-  if (error) {
-    console.error("Session error:", error);
-    return;
-  }
+function tournamentPage(){
+  return `
+  <h1>Tournament Center</h1>
+  <p class="section-intro">Every event has a story. Every round matters.</p>
+  <div class="grid three">
+    <section class="card photo-card">
+      <img src="${images.course}" alt="Golf course">
+      <div class="inner"><h3>Team Events</h3>
+      <p class="muted">Randomized 2v2 formats. Both players play their own ball.</p>
+      </div>
+    </section>
+    <section class="card photo-card">
+      <img src="${images.flag}" alt="Golf flag">
+      <div class="inner"><h3>Individual Events</h3>
+      <p class="muted">Individual competition, gross scoring, and season points.</p>
+      </div>
+    </section>
+    <section class="card photo-card">
+      <img src="${images.flowers}" alt="Pink flowers">
+      <div class="inner"><h3>Major Championships</h3>
+      <p class="muted">Four signature events. Double points. Major champion honors.</p>
+      </div>
+    </section>
+  </div>
+  <section class="card">
+    <h2>Upcoming Events</h2>
+    <p class="muted">Tournament pairings, formats, and results will appear here
+    as outings are created and completed.</p>
+    <button class="primary" onclick="goTo('schedule')">View All 20 Outings</button>
+  </section>`;
+}
 
-  currentUser = data.session?.user || null;
-  isAdmin = false;
+function scoresPage(){
+  return `
+  <h1>Score Entry</h1>
+  <section class="card">
+    <h2>Submit a Tournament Scorecard</h2>
+    ${isAdmin
+      ?'<div class="notice">Administrator access confirmed. The score-entry form will be connected in the next development stage.</div>'
+      :'<div class="notice">Score entry is reserved for the tour administrator. Public visitors can view the tour and its published results.</div>'}
+  </section>`;
+}
 
-  if (currentUser) {
-    const { data: admin, error: adminError } = await db
-      .from("tour_admins")
-      .select("user_id")
-      .eq("user_id", currentUser.id)
-      .maybeSingle();
+function historyPage(){
+  return `
+  <h1>Past Scorecards</h1>
+  <section class="card">
+    <img src="${images.green}" alt="Golf course" style="width:100%;height:220px;object-fit:cover;border-radius:8px">
+    <h2>Tour History</h2>
+    <p class="muted">Completed outings, individual scorecards,
+    tournament winners, and historical results will appear here
+    once the scoring system is connected.</p>
+  </section>`;
+}
 
-    isAdmin = !!admin && !adminError;
-  }
+function playersPage(){
+  const playerImages=[
+    images.course,images.green,images.golf,images.flag
+  ];
+  return `
+  <h1>Meet the Tour Players</h1>
+  <p class="section-intro">Four competitors. Twenty outings.
+  One season-long championship.</p>
+  <div class="grid">
+    ${players.map((p,i)=>`
+      <section class="card">
+        <img class="player-photo" src="${playerImages[i]}" alt="Golf course image">
+        <h2>${p}</h2>
+        <span class="regular-label">2027 TOUR PLAYER</span>
+        <p class="muted">Season standings and individual statistics
+        will be displayed here.</p>
+      </section>
+    `).join("")}
+  </div>`;
+}
 
+/* PAGE ROUTING */
+function goTo(tab){
+  activeTab=tab;
+  renderNavigation();
+  renderPage();
+  window.scrollTo({top:0,behavior:"smooth"});
 }
- const {data}=await db.auth.getSession();
- currentUser=data.session?.user||null;
- isAdmin=false;
- if(currentUser){
-  const {data:admin}=await db.from("tour_admins").select("user_id").eq("user_id",currentUser.id).maybeSingle();
-  isAdmin=!!admin;
- }
- $("authStatus").textContent=isAdmin?"Administrator: Jamie":currentUser?"Signed in — admin access pending":"Public Tour";
- $("loginButton").classList.toggle("hidden",!!currentUser);
- $("logoutButton").classList.toggle("hidden",!currentUser);
- document.querySelectorAll(".admin-only").forEach(el=>el.classList.toggle("hidden",!isAdmin));
- $("scoreAccess").classList.toggle("hidden",isAdmin);
- $("scoreForm").classList.toggle("hidden",!isAdmin);
- $("manageAccess").classList.toggle("hidden",isAdmin);
- $("manageContent").classList.toggle("hidden",!isAdmin);
- if(currentUser&&!isAdmin){
-  $("manageAccess").innerHTML="You're signed in, but your account has not yet been designated as the tour administrator. Your user ID is:<br><br><code>"+esc(currentUser.id)+"</code><br><br>We'll use this ID to activate your admin access in Supabase.";
- }
- renderManage();
-}
-db.auth.onAuthStateChange((event, session) => {
-  currentUser = session?.user || null;
-  setTimeout(refreshAuth, 0);
-});
 
-async function loadData(){
- const results=await Promise.all([
-  db.from("players").select("*").eq("active",true).order("name"),
-  db.from("game_formats").select("*").eq("enabled",true).order("name"),
-  db.from("outings").select("*").order("created_at"),
-  db.from("scorecards").select("*").order("submitted_at",{ascending:false}),
-  db.from("scorecard_holes").select("*")
- ]);
- for(const r of results){if(r.error){console.error(r.error);}}
- players=results[0].data||[];
- formats=results[1].data||[];
- outings=results[2].data||[];
- scorecards=results[3].data||[];
- holes=results[4].data||[];
- populateForms();
- renderLeaderboard();renderSchedule();renderHistory();renderStats();renderManage();
+function renderPage(){
+  const pages={
+    home:homePage,
+    schedule:schedulePage,
+    leaderboard:leaderboardPage,
+    tournaments:tournamentPage,
+    scores:scoresPage,
+    history:historyPage,
+    players:playersPage
+  };
+
+  el("app").innerHTML=pages[activeTab]();
 }
-function populateForms(){
- $("scorePlayer").innerHTML=players.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");
- $("scoreOuting").innerHTML=outings.map(o=>`<option value="${o.id}">${outingLabel(o)}</option>`).join("");
- $("holeInputs").innerHTML=Array.from({length:18},(_,i)=>`<div class="hole"><label>Hole ${i+1}</label><input type="number" min="1" max="20" id="hole${i+1}" placeholder="—"></div>`).join("");
+
+/* STARTUP */
+function startApp(){
+  renderNavigation();
+  renderPage();
+  renderAuth();
+
+  db.auth.onAuthStateChange((event,session)=>{
+    setTimeout(()=>applySession(session),0);
+  });
+
+  refreshAuth();
 }
-function outingLabel(o){
- const f=formats.find(x=>x.id===o.format_id);
- return `Outing ${o.outing_number} · ${esc(f?.name||"Format TBD")}`;
-}
-function renderSchedule(){
- if(!outings.length){$("scheduleContent").innerHTML='<div class="empty">No outings have been scheduled yet. Your administrator can add the first outing.</div>';return;}
- const sorted=[...outings].sort((a,b)=>a.segment_id.localeCompare(b.segment_id)||a.outing_number-b.outing_number);
- $("scheduleContent").innerHTML=sorted.map(o=>{
-  const f=formats.find(x=>x.id===o.format_id);
-  const segment=outings.filter(x=>x.segment_id===o.segment_id);
-  return `<div class="card section"><div class="row"><div><span class="pill">Segment ${esc(segment[0]?.segment_id===o.segment_id?"":"")}${esc(o.outing_number===5?"MAJOR":"OUTING "+o.outing_number)}</span><h3 style="margin-top:10px">${esc(f?.name||"Format to be announced")}</h3><div class="small">${esc(o.course_name||"Course TBD")} · ${o.outing_date?esc(o.outing_date):"Date TBD"}</div></div></div></div>`;
- }).join("");
-}
-function totalScore(cardId){return holes.filter(h=>h.scorecard_id===cardId).reduce((s,h)=>s+Number(h.strokes),0);}
-function renderLeaderboard(){
- const totals=players.map(p=>{
-  const cards=scorecards.filter(c=>c.player_id===p.id);
-  const points=cards.reduce((sum,c)=>sum+Number(c.points_total||0),0);
-  const scored=cards.map(c=>totalScore(c.id)).filter(x=>x>0);
-  return {name:p.name,points,rounds:cards.length,gross:scored.length?scored.reduce((a,b)=>a+b,0)/scored.length:null};
- }).sort((a,b)=>b.points-a.points);
- $("leaderboardTable").innerHTML=`<table><thead><tr><th>Rank</th><th>Player</th><th>Points</th><th>Rounds</th><th>Avg. Gross</th></tr></thead><tbody>${totals.map((p,i)=>`<tr><td>${i+1}</td><td><b>${esc(p.name)}</b></td><td>${p.points.toFixed(1)}</td><td>${p.rounds}</td><td>${p.gross===null?"—":p.gross.toFixed(1)}</td></tr>`).join("")}</tbody></table><p class="small">Points are populated as competition scoring is added. Gross averages use submitted scorecards.</p>`;
-}
-function renderHistory(){
- if(!scorecards.length){$("historyContent").innerHTML='<div class="empty">No scorecards submitted yet.</div>';return;}
- $("historyContent").innerHTML=scorecards.map(c=>{
-  const p=players.find(x=>x.id===c.player_id);
-  const o=outings.find(x=>x.id===c.outing_id);
-  const total=totalScore(c.id);
-  return `<div class="card section"><div class="row"><div><b>${esc(p?.name||"Player")}</b><div class="small">${o?outingLabel(o):"Tour outing"}</div></div><div class="stat">${total||"—"}</div></div></div>`;
- }).join("");
-}
-function renderStats(){
- $("statsContent").innerHTML=players.map(p=>{
-  const cards=scorecards.filter(c=>c.player_id===p.id);
-  const scores=cards.map(c=>totalScore(c.id)).filter(x=>x>0);
-  const avg=scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null;
-  return `<div class="card section"><div class="row"><div><h3>${esc(p.name)}</h3><div class="small">${scores.length} completed scorecards</div></div><div class="stat">${avg===null?"—":avg.toFixed(1)}</div></div><div class="small">Average gross score</div></div>`;
- }).join("");
-}
-function renderManage(){
- if(!isAdmin)return;
- if(!scorecards.length){$("manageContent").innerHTML='<div class="empty">No scorecards yet. Use Score Entry to add the first round.</div>';return;}
- $("manageContent").innerHTML=scorecards.map(c=>{
-  const p=players.find(x=>x.id===c.player_id);
-  const o=outings.find(x=>x.id===c.outing_id);
-  return `<div class="card section"><div class="row"><div><b>${esc(p?.name||"Player")}</b><div class="small">${o?outingLabel(o):"Outing"} · Gross: ${totalScore(c.id)||"—"}</div></div><button class="danger" onclick="deleteScorecard('${c.id}')">Delete</button></div></div>`;
- }).join("");
-}
-async function saveScorecard(){
- if(!isAdmin)return alert("Administrator access required.");
- const outingId=$("scoreOuting").value,playerId=$("scorePlayer").value;
- if(!outingId||!playerId)return alert("Choose an outing and player.");
- const scores=[];
- for(let i=1;i<=18;i++){
-  const value=$("hole"+i).value;
-  if(value==="")return alert("Please enter a score for all 18 holes. Hole "+i+" is blank.");
-  const n=Number(value);
-  if(!Number.isInteger(n)||n<1||n>20)return alert("Enter a valid score for hole "+i+".");
-  scores.push(n);
- }
- const {data:card,error}=await db.from("scorecards").upsert({
-  outing_id:outingId,player_id:playerId,notes:$("scoreNotes").value
- },{onConflict:"outing_id,player_id"}).select().single();
- if(error)return alert("Could not save scorecard: "+error.message);
- const rows=scores.map((strokes,i)=>({scorecard_id:card.id,hole_number:i+1,strokes}));
- const {error:holeError}=await db.from("scorecard_holes").upsert(rows,{onConflict:"scorecard_id,hole_number"});
- if(holeError)return alert("Scorecard created, but hole scores could not be saved: "+holeError.message);
- $("scoreNotes").value="";
- for(let i=1;i<=18;i++)$("hole"+i).value="";
- await loadData();
- alert("Scorecard saved successfully!");
- showPage("manage");
-}
-async function deleteScorecard(id){
- if(!isAdmin)return alert("Administrator access required.");
- if(!confirm("Delete this scorecard and all 18 hole scores? This cannot be undone."))return;
- const {error}=await db.from("scorecards").delete().eq("id",id);
- if(error)return alert("Delete failed: "+error.message);
- await loadData();
-}
-async function newOuting(){
- if(!isAdmin)return;
- const segmentNumber=Number(prompt("Which segment? Enter 1, 2, 3, or 4."));
- if(![1,2,3,4].includes(segmentNumber))return;
- const outingNumber=Number(prompt("Which outing in this segment? Enter 1 through 5."));
- if(![1,2,3,4,5].includes(outingNumber))return;
- const segmentRes=await db.from("segments").select("id").eq("segment_number",segmentNumber).single();
- if(segmentRes.error)return alert(segmentRes.error.message);
- const formatOptions=formats.map(f=>`${f.name} (${f.category})`).join("\n");
- const formatName=prompt("Enter the exact format name from this list:\n"+formatOptions);
- if(!formatName)return;
- const format=formats.find(f=>f.name.toLowerCase()===formatName.toLowerCase());
- if(!format)return alert("I couldn't find that format name. Please try again.");
- if(outingNumber===5&&format.category!=="major")return alert("The fifth outing of each segment must be a Major.");
- if(outingNumber!==5&&format.category==="major")return alert("A Major is reserved for outing five of each segment.");
- const course=prompt("Course name (optional):")||null;
- const date=prompt("Date YYYY-MM-DD (optional):")||null;
- const {error}=await db.from("outings").insert({
-  segment_id:segmentRes.data.id,outing_number:outingNumber,format_id:format.id,
-  course_name:course,outing_date:date
- });
- if(error)return alert("Could not create outing: "+error.message);
- await loadData();
-}
-async function init(){
- await refreshAuth();
- await loadData();
-}
-init();
+
+startApp();
 </script>
 </body>
 </html>

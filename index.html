@@ -282,22 +282,6 @@ function renderNavigation(){
     });
   });
 }
-
-/* AUTHENTICATION */
-function renderAuth(){
-  const status=el("authStatus");
-
-  if(currentUser && isAdmin){
-    status.innerHTML='Administrator Access <button class="secondary" id="logout">Sign Out</button>';
-    el("logout").onclick=logout;
-  }else if(currentUser){
-    status.textContent="Signed in · Public Viewer";
-  }else{
-    status.innerHTML='Public Tour · <button class="secondary" id="login">Admin Login</button>';
-    el("login").onclick=login;
-  }
-}
-
 async function applySession(session){
   currentUser=session?.user || null;
   isAdmin=false;
@@ -314,8 +298,25 @@ async function applySession(session){
       if(error) console.error("Admin check:",error.message);
     }catch(error){
       console.error("Admin check failed:",error);
-    }
+   }
+}
+
+/* AUTHENTICATION */
+function renderAuth(){
+  const status=el("authStatus");
+
+  if(currentUser && isAdmin){
+    status.innerHTML='Administrator Access <button class="secondary" id="logout">Sign Out</button>';
+    el("logout").onclick=logout;
+  }else if(currentUser){
+    status.textContent="Signed in · Public Viewer";
+  }else{
+    status.innerHTML='Public Tour · <button class="secondary" id="login">Admin Login</button>';
+    el("login").onclick=login;
   }
+}
+
+
 
   renderAuth();
   renderPage();

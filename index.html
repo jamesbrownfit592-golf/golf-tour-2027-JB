@@ -164,7 +164,14 @@ footer{text-align:center;padding:24px;color:#8a958d;font-size:11px;letter-spacin
 <script>
 const SUPABASE_URL = "https://yeaxbbifxqyczmpxvkmy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_RYH2IiDXNwYWaue32eAsRw_g1q5l2Fq";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+  auth: {
+    autoRefreshToken: true,
+    persistSession: true,
+    detectSessionInUrl: true,
+    flowType: "implicit"
+  }
+});
 
 let currentUser = null;
 let isAdmin = false;
@@ -192,6 +199,22 @@ function showPage(page){
 document.querySelectorAll("nav button").forEach(btn=>btn.addEventListener("click",()=>showPage(btn.dataset.page)));
 
 async function login(){
+  const email = prompt("Enter your administrator email address:");
+  if (!email) return;
+
+  const { error } = await db.auth.signInWithOtp({
+    email: email.trim(),
+    options: {
+      emailRedirectTo: "https://jamesbrownfit592-golf.github.io/golf-tour-2027-JB/"
+    }
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert("Magic link sent! Check your email.");
+  }
+}
  const email=prompt("Enter your administrator email address:");
  if(!email) return;
  const {error}=await db.auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});

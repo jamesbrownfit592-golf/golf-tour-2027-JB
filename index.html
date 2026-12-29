@@ -243,7 +243,10 @@ async function refreshAuth(){
  }
  renderManage();
 }
-db.auth.onAuthStateChange(()=>setTimeout(refreshAuth,0));
+db.auth.onAuthStateChange((event, session) => {
+  currentUser = session?.user || null;
+  setTimeout(refreshAuth, 0);
+});
 
 async function loadData(){
  const results=await Promise.all([

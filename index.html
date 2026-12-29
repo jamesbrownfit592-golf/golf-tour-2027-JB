@@ -201,6 +201,28 @@ async function login(){
 async function logout(){await db.auth.signOut();}
 
 async function refreshAuth(){
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    console.error("Session error:", error);
+    return;
+  }
+
+  currentUser = data.session?.user || null;
+  isAdmin = false;
+
+  if (currentUser) {
+    const { data: admin, error: adminError } = await db
+      .from("tour_admins")
+      .select("user_id")
+      .eq("user_id", currentUser.id)
+      .maybeSingle();
+
+    isAdmin = !!admin && !adminError;
+  }
+
+  render();
+}
  const {data}=await db.auth.getSession();
  currentUser=data.session?.user||null;
  isAdmin=false;
